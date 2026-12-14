@@ -1,0 +1,23 @@
+{
+  "name": "folio-ds",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cross-platform design system — shared tokens, React web, and React Native",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @folio-ds/tokens && npm run build -w @folio-ds/react && npm run build -w @folio-ds/react-native",
+    "test": "npm run test -w @folio-ds/react --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "storybook": "npm run storybook -w @folio-ds/docs",
+    "build-storybook": "npm run build-storybook -w @folio-ds/docs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "author": "Wajid Ali"
+}

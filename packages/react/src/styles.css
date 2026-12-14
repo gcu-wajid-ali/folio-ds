@@ -1,0 +1,256 @@
+/* Folio DS web primitives — consume @folio-ds/tokens CSS variables */
+
+.folio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--folio-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--folio-radius-md);
+  font-family: var(--folio-fontFamily-sans);
+  font-weight: var(--folio-fontWeight-semibold);
+  line-height: var(--folio-lineHeight-tight);
+  cursor: pointer;
+  transition:
+    background-color var(--folio-motion-fast) var(--folio-motion-easing),
+    border-color var(--folio-motion-fast) var(--folio-motion-easing),
+    box-shadow var(--folio-motion-fast) var(--folio-motion-easing),
+    transform var(--folio-motion-fast) var(--folio-motion-easing);
+}
+
+.folio-btn:focus-visible {
+  outline: 2px solid var(--folio-color-seafoam-400);
+  outline-offset: 2px;
+}
+
+.folio-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.folio-btn--sm {
+  min-height: 32px;
+  padding: 0 var(--folio-space-3);
+  font-size: var(--folio-fontSize-sm);
+}
+
+.folio-btn--md {
+  min-height: 40px;
+  padding: 0 var(--folio-space-4);
+  font-size: var(--folio-fontSize-md);
+}
+
+.folio-btn--lg {
+  min-height: 48px;
+  padding: 0 var(--folio-space-6);
+  font-size: var(--folio-fontSize-lg);
+}
+
+.folio-btn--primary {
+  background: var(--folio-color-seafoam-600);
+  color: var(--folio-color-white);
+}
+
+.folio-btn--primary:hover:not(:disabled) {
+  background: var(--folio-color-seafoam-700);
+}
+
+.folio-btn--secondary {
+  background: var(--folio-color-white);
+  color: var(--folio-color-ink-800);
+  border-color: var(--folio-color-ink-200);
+}
+
+.folio-btn--secondary:hover:not(:disabled) {
+  background: var(--folio-color-ink-50);
+  border-color: var(--folio-color-ink-300);
+}
+
+.folio-btn--ghost {
+  background: transparent;
+  color: var(--folio-color-seafoam-700);
+}
+
+.folio-btn--ghost:hover:not(:disabled) {
+  background: var(--folio-color-seafoam-100);
+}
+
+.folio-btn--danger {
+  background: var(--folio-color-coral-500);
+  color: var(--folio-color-white);
+}
+
+.folio-btn--danger:hover:not(:disabled) {
+  background: var(--folio-color-coral-600);
+}
+
+.folio-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--folio-space-2);
+  font-family: var(--folio-fontFamily-sans);
+}
+
+.folio-field__label {
+  font-size: var(--folio-fontSize-sm);
+  font-weight: var(--folio-fontWeight-medium);
+  color: var(--folio-color-ink-800);
+}
+
+.folio-field__input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: var(--folio-space-2) var(--folio-space-3);
+  border: 1px solid var(--folio-color-ink-200);
+  border-radius: var(--folio-radius-md);
+  background: var(--folio-color-white);
+  color: var(--folio-color-ink-900);
+  font: inherit;
+  font-size: var(--folio-fontSize-md);
+  transition: border-color var(--folio-motion-fast) var(--folio-motion-easing);
+}
+
+.folio-field__input::placeholder {
+  color: var(--folio-color-ink-400);
+}
+
+.folio-field__input:focus {
+  outline: none;
+  border-color: var(--folio-color-seafoam-500);
+  box-shadow: 0 0 0 3px var(--folio-color-seafoam-100);
+}
+
+.folio-field__input[aria-invalid='true'] {
+  border-color: var(--folio-color-coral-500);
+}
+
+.folio-field__input[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 3px var(--folio-color-coral-100);
+}
+
+.folio-field__hint {
+  font-size: var(--folio-fontSize-xs);
+  color: var(--folio-color-ink-500);
+}
+
+.folio-field__error {
+  font-size: var(--folio-fontSize-xs);
+  color: var(--folio-color-coral-600);
+}
+
+.folio-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--folio-space-1);
+  padding: 2px var(--folio-space-2);
+  border-radius: var(--folio-radius-full);
+  font-family: var(--folio-fontFamily-sans);
+  font-size: var(--folio-fontSize-xs);
+  font-weight: var(--folio-fontWeight-semibold);
+  line-height: var(--folio-lineHeight-tight);
+}
+
+.folio-badge--neutral {
+  background: var(--folio-color-ink-100);
+  color: var(--folio-color-ink-700);
+}
+
+.folio-badge--success {
+  background: var(--folio-color-seafoam-100);
+  color: var(--folio-color-seafoam-700);
+}
+
+.folio-badge--warning {
+  background: var(--folio-color-amber-100);
+  color: var(--folio-color-amber-600);
+}
+
+.folio-badge--danger {
+  background: var(--folio-color-coral-100);
+  color: var(--folio-color-coral-600);
+}
+
+.folio-card {
+  background: var(--folio-color-white);
+  border: 1px solid var(--folio-color-ink-100);
+  border-radius: var(--folio-radius-lg);
+  box-shadow: var(--folio-elevation-sm);
+  padding: var(--folio-space-6);
+  font-family: var(--folio-fontFamily-sans);
+  color: var(--folio-color-ink-900);
+}
+
+.folio-card__title {
+  margin: 0 0 var(--folio-space-2);
+  font-size: var(--folio-fontSize-xl);
+  font-weight: var(--folio-fontWeight-semibold);
+  line-height: var(--folio-lineHeight-snug);
+}
+
+.folio-card__body {
+  margin: 0;
+  color: var(--folio-color-ink-600);
+  font-size: var(--folio-fontSize-md);
+  line-height: var(--folio-lineHeight-relaxed);
+}
+
+.folio-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--folio-space-3);
+  font-family: var(--folio-fontFamily-sans);
+  cursor: pointer;
+  user-select: none;
+}
+
+.folio-switch__track {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: var(--folio-radius-full);
+  background: var(--folio-color-ink-200);
+  transition: background-color var(--folio-motion-normal) var(--folio-motion-easing);
+  flex-shrink: 0;
+}
+
+.folio-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--folio-radius-full);
+  background: var(--folio-color-white);
+  box-shadow: var(--folio-elevation-sm);
+  transition: transform var(--folio-motion-normal) var(--folio-motion-easing);
+}
+
+.folio-switch__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.folio-switch__input:checked + .folio-switch__track {
+  background: var(--folio-color-seafoam-600);
+}
+
+.folio-switch__input:checked + .folio-switch__track .folio-switch__thumb {
+  transform: translateX(20px);
+}
+
+.folio-switch__input:focus-visible + .folio-switch__track {
+  outline: 2px solid var(--folio-color-seafoam-400);
+  outline-offset: 2px;
+}
+
+.folio-switch__input:disabled + .folio-switch__track {
+  opacity: 0.5;
+}
+
+.folio-switch__label {
+  font-size: var(--folio-fontSize-md);
+  color: var(--folio-color-ink-800);
+}

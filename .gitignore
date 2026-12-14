@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+storybook-static
+*.log
+.DS_Store
+.turbo
+*.tsbuildinfo
+.expo
+apps/mobile-example/.expo
+apps/mobile-example/dist
+apps/docs/storybook-static
