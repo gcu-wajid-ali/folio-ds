@@ -4,6 +4,15 @@ Cross-platform design system starter: **shared tokens**, **React (web)**, **Reac
 
 Built as original portfolio work to demonstrate design-system architecture (tokens → platform packages → Storybook → tests → CI). It is **not affiliated with any employer** and contains **no proprietary code**.
 
+**Related project:** [Agent Bench](https://github.com/gcu-wajid-ali/agent-bench) — local-first AI agent workbench that can call Folio DS tools via MCP (`prompt → Ollama → tool calls`).
+
+## Requirements
+
+- Node.js **20+**
+- npm
+
+Local clone path (this machine): `/Users/wajidali/Projects/folio-ds`
+
 ## Packages
 
 | Package | Description |
@@ -14,6 +23,80 @@ Built as original portfolio work to demonstrate design-system architecture (toke
 | [`@folio-ds/docs`](./apps/docs) | Storybook documentation |
 | [`@folio-ds/mcp-server`](./packages/mcp-server) | MCP server for AI agents (list/API/usage/tokens) |
 
+## Run Folio DS
+
+```bash
+cd /Users/wajidali/Projects/folio-ds
+# or: git clone https://github.com/gcu-wajid-ali/folio-ds.git && cd folio-ds
+
+npm install
+npm run build
+npm test
+npm run storybook
+```
+
+Storybook: [http://localhost:6006](http://localhost:6006)
+
+### MCP server (for Cursor / Agent Bench)
+
+```bash
+cd /Users/wajidali/Projects/folio-ds
+npm run build -w @folio-ds/mcp-server
+```
+
+Server entry: `packages/mcp-server/dist/index.js`
+
+Tools: `list_components`, `get_component_api`, `generate_usage`, `search_tokens`.
+
+Cursor config example (also see [docs/mcp.md](./docs/mcp.md)):
+
+```json
+{
+  "mcpServers": {
+    "folio-ds": {
+      "command": "node",
+      "args": ["/Users/wajidali/Projects/folio-ds/packages/mcp-server/dist/index.js"]
+    }
+  }
+}
+```
+
+## Run Agent Bench (sibling AI project)
+
+Agent Bench is a separate repo: local AI agent workbench with traces and evals. It can use Folio DS MCP tools.
+
+```bash
+cd /Users/wajidali/Projects/agent-bench
+# or: git clone https://github.com/gcu-wajid-ali/agent-bench.git && cd agent-bench
+
+npm install
+npm run build
+npm test
+
+# optional LLM mode
+ollama pull llama3.2
+ollama serve
+export AGENT_PLANNER=llm
+
+# terminal 1
+npm run dev:api
+
+# terminal 2
+npm run dev:web
+```
+
+UI: [http://localhost:5173](http://localhost:5173) · API: [http://localhost:8787/health](http://localhost:8787/health)
+
+Point Agent Bench at this Folio DS MCP server:
+
+```bash
+export FOLIO_MCP_PATH=/Users/wajidali/Projects/folio-ds/packages/mcp-server/dist/index.js
+cd /Users/wajidali/Projects/agent-bench
+npm run dev:api
+```
+
+Repo: [github.com/gcu-wajid-ali/agent-bench](https://github.com/gcu-wajid-ali/agent-bench)
+
 ## Architecture ideas (high level)
 
 Inspired by how mature systems are usually organized — not by copying any private implementation:
@@ -22,17 +105,6 @@ Inspired by how mature systems are usually organized — not by copying any priv
 - Platform packages that consume tokens (web CSS variables vs RN StyleSheet numbers)
 - Atomic-style components with Storybook docs and accessibility affordances
 - Automated typecheck, unit tests, and Storybook build in CI
-
-## Quick start
-
-```bash
-npm install
-npm run build
-npm test
-npm run storybook
-```
-
-Storybook: [http://localhost:6006](http://localhost:6006)
 
 ## Usage (web)
 
@@ -70,24 +142,11 @@ export function Example() {
 
 | Script | What it does |
 | --- | --- |
-| `npm run build` | Build tokens, react, react-native |
+| `npm run build` | Build tokens, react, react-native, mcp-server |
 | `npm test` | Vitest + Testing Library (web) |
 | `npm run typecheck` | TypeScript across workspaces |
 | `npm run storybook` | Local docs |
 | `npm run build-storybook` | Static Storybook output |
-
-## AI / MCP
-
-Folio DS ships an MCP server so agents can discover components and generate usage snippets.
-
-See **[docs/mcp.md](./docs/mcp.md)** for Cursor setup.
-
-```bash
-npm run build -w @folio-ds/mcp-server
-# then point Cursor MCP at packages/mcp-server/dist/index.js
-```
-
-Tools: `list_components`, `get_component_api`, `generate_usage`, `search_tokens`.
 
 ## Roadmap
 

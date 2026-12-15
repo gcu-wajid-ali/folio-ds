@@ -64,6 +64,24 @@ Then ask the agent things like:
 - “Generate React Native usage for ListItem”
 - “Search Folio tokens for seafoam”
 
+## Use with Agent Bench
+
+[Agent Bench](https://github.com/gcu-wajid-ali/agent-bench) can call this server as its tool backend:
+
+```bash
+# Folio DS
+cd /Users/wajidali/Projects/folio-ds
+npm run build -w @folio-ds/mcp-server
+
+# Agent Bench
+cd /Users/wajidali/Projects/agent-bench
+export FOLIO_MCP_PATH=/Users/wajidali/Projects/folio-ds/packages/mcp-server/dist/index.js
+npm run dev:api
+npm run dev:web
+```
+
+UI: [http://localhost:5173](http://localhost:5173)
+
 ## Design notes
 
 - Catalog-driven (no employer code)
