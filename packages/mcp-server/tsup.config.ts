@@ -5,8 +5,7 @@ export default defineConfig({
   format: ['esm'],
   dts: true,
   clean: true,
-  banner: {
-    js: '#!/usr/bin/env node',
-  },
+  // No shebang banner: ESM + shebang breaks `node dist/index.js` when not first byte.
+  // Cursor/MCP invoke with `node …/dist/index.js` explicitly.
   external: ['@folio-ds/tokens', '@modelcontextprotocol/sdk', 'zod'],
 });
