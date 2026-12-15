@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from 'react';
+import type { CSSProperties, HTMLAttributes } from 'react';
 import { cx } from '../utils/cx';
 
 export type ProgressBarProps = HTMLAttributes<HTMLDivElement> & {
@@ -12,10 +12,12 @@ export function ProgressBar({
   max = 100,
   label = 'Progress',
   className,
+  style,
   ...rest
 }: ProgressBarProps) {
-  const clamped = Math.max(0, Math.min(value, max));
-  const percent = max === 0 ? 0 : (clamped / max) * 100;
+  const safeMax = max > 0 ? max : 100;
+  const clamped = Math.min(Math.max(Number(value) || 0, 0), safeMax);
+  const percent = (clamped / safeMax) * 100;
 
   return (
     <div
@@ -23,11 +25,15 @@ export function ProgressBar({
       role="progressbar"
       aria-label={label}
       aria-valuemin={0}
-      aria-valuemax={max}
+      aria-valuemax={safeMax}
       aria-valuenow={clamped}
+      style={style}
       {...rest}
     >
-      <div className="folio-progress__bar" style={{ width: `${percent}%` }} />
+      <div
+        className="folio-progress__bar"
+        style={{ width: `${percent}%` } satisfies CSSProperties}
+      />
     </div>
   );
 }

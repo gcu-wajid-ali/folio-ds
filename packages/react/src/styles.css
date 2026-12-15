@@ -526,7 +526,9 @@
 }
 
 .folio-progress {
+  display: block;
   width: 100%;
+  min-width: 240px;
   height: 8px;
   border-radius: var(--folio-radius-full);
   background: var(--folio-color-ink-100);
@@ -534,7 +536,9 @@
 }
 
 .folio-progress__bar {
+  display: block;
   height: 100%;
+  min-height: 8px;
   border-radius: var(--folio-radius-full);
   background: var(--folio-color-seafoam-600);
   transition: width var(--folio-motion-normal) var(--folio-motion-easing);
