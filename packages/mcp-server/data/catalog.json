@@ -1,0 +1,307 @@
+{
+  "name": "Folio DS",
+  "version": "0.1.0",
+  "packages": {
+    "web": "@folio-ds/react",
+    "native": "@folio-ds/react-native",
+    "tokens": "@folio-ds/tokens"
+  },
+  "components": [
+    {
+      "name": "Button",
+      "platforms": ["web", "native"],
+      "summary": "Primary action control with variants and sizes.",
+      "props": [
+        { "name": "variant", "type": "'primary' | 'secondary' | 'ghost' | 'danger'", "default": "'primary'" },
+        { "name": "size", "type": "'sm' | 'md' | 'lg'", "default": "'md'" },
+        { "name": "disabled", "type": "boolean", "default": "false" },
+        { "name": "children", "type": "ReactNode", "required": true }
+      ],
+      "webImport": "import { Button } from '@folio-ds/react';",
+      "nativeImport": "import { Button } from '@folio-ds/react-native';",
+      "webExample": "<Button variant=\"primary\" size=\"md\">Continue</Button>",
+      "nativeExample": "<Button variant=\"primary\" size=\"md\">Continue</Button>"
+    },
+    {
+      "name": "IconButton",
+      "platforms": ["web", "native"],
+      "summary": "Compact icon-only button with an accessible label.",
+      "props": [
+        { "name": "label", "type": "string", "required": true },
+        { "name": "size", "type": "'sm' | 'md' | 'lg'", "default": "'md'" },
+        { "name": "children", "type": "ReactNode", "required": true }
+      ],
+      "webImport": "import { IconButton } from '@folio-ds/react';",
+      "nativeImport": "import { IconButton } from '@folio-ds/react-native';",
+      "webExample": "<IconButton label=\"More actions\">⋯</IconButton>",
+      "nativeExample": "<IconButton label=\"More actions\"><Text>⋯</Text></IconButton>"
+    },
+    {
+      "name": "TextField",
+      "platforms": ["web", "native"],
+      "summary": "Labeled single-line text input with hint and error support.",
+      "props": [
+        { "name": "label", "type": "ReactNode", "required": true },
+        { "name": "hint", "type": "ReactNode" },
+        { "name": "error", "type": "ReactNode" },
+        { "name": "placeholder", "type": "string" }
+      ],
+      "webImport": "import { TextField } from '@folio-ds/react';",
+      "nativeImport": "import { TextField } from '@folio-ds/react-native';",
+      "webExample": "<TextField label=\"Email\" placeholder=\"you@example.com\" />",
+      "nativeExample": "<TextField label=\"Email\" placeholder=\"you@example.com\" />"
+    },
+    {
+      "name": "TextArea",
+      "platforms": ["web", "native"],
+      "summary": "Labeled multiline text input.",
+      "props": [
+        { "name": "label", "type": "ReactNode", "required": true },
+        { "name": "hint", "type": "ReactNode" },
+        { "name": "error", "type": "ReactNode" },
+        { "name": "rows", "type": "number", "default": "4", "platforms": ["web"] }
+      ],
+      "webImport": "import { TextArea } from '@folio-ds/react';",
+      "nativeImport": "import { TextArea } from '@folio-ds/react-native';",
+      "webExample": "<TextArea label=\"Notes\" placeholder=\"Add context…\" />",
+      "nativeExample": "<TextArea label=\"Notes\" placeholder=\"Add context…\" />"
+    },
+    {
+      "name": "SearchField",
+      "platforms": ["web", "native"],
+      "summary": "Search input with leading affordance.",
+      "props": [
+        { "name": "label", "type": "string", "default": "'Search'" },
+        { "name": "placeholder", "type": "string", "default": "'Search…'" }
+      ],
+      "webImport": "import { SearchField } from '@folio-ds/react';",
+      "nativeImport": "import { SearchField } from '@folio-ds/react-native';",
+      "webExample": "<SearchField placeholder=\"Find components\" />",
+      "nativeExample": "<SearchField placeholder=\"Find components\" />"
+    },
+    {
+      "name": "Badge",
+      "platforms": ["web", "native"],
+      "summary": "Compact status label.",
+      "props": [
+        { "name": "tone", "type": "'neutral' | 'success' | 'warning' | 'danger'", "default": "'neutral'" },
+        { "name": "children", "type": "ReactNode", "required": true }
+      ],
+      "webImport": "import { Badge } from '@folio-ds/react';",
+      "nativeImport": "import { Badge } from '@folio-ds/react-native';",
+      "webExample": "<Badge tone=\"success\">Shipped</Badge>",
+      "nativeExample": "<Badge tone=\"success\">Shipped</Badge>"
+    },
+    {
+      "name": "Chip",
+      "platforms": ["web", "native"],
+      "summary": "Selectable / removable filter chip.",
+      "props": [
+        { "name": "selected", "type": "boolean", "default": "false" },
+        { "name": "onRemove", "type": "() => void" },
+        { "name": "children", "type": "ReactNode", "required": true }
+      ],
+      "webImport": "import { Chip } from '@folio-ds/react';",
+      "nativeImport": "import { Chip } from '@folio-ds/react-native';",
+      "webExample": "<Chip selected onRemove={() => undefined}>TypeScript</Chip>",
+      "nativeExample": "<Chip selected onRemove={() => undefined}>TypeScript</Chip>"
+    },
+    {
+      "name": "Card",
+      "platforms": ["web", "native"],
+      "summary": "Surface container with optional title.",
+      "props": [
+        { "name": "title", "type": "ReactNode" },
+        { "name": "children", "type": "ReactNode", "required": true }
+      ],
+      "webImport": "import { Card } from '@folio-ds/react';",
+      "nativeImport": "import { Card } from '@folio-ds/react-native';",
+      "webExample": "<Card title=\"Sprint health\">CI is green on main.</Card>",
+      "nativeExample": "<Card title=\"Sprint health\">CI is green on main.</Card>"
+    },
+    {
+      "name": "Switch",
+      "platforms": ["web", "native"],
+      "summary": "Boolean toggle with label.",
+      "props": [
+        { "name": "label", "type": "ReactNode", "required": true },
+        { "name": "checked / value", "type": "boolean", "notes": "web uses checked; native uses value + onValueChange" }
+      ],
+      "webImport": "import { Switch } from '@folio-ds/react';",
+      "nativeImport": "import { Switch } from '@folio-ds/react-native';",
+      "webExample": "<Switch label=\"Email digests\" defaultChecked />",
+      "nativeExample": "<Switch label=\"Email digests\" value={enabled} onValueChange={setEnabled} />"
+    },
+    {
+      "name": "Checkbox",
+      "platforms": ["web", "native"],
+      "summary": "Labeled checkbox control.",
+      "props": [
+        { "name": "label", "type": "ReactNode", "required": true },
+        { "name": "checked", "type": "boolean", "notes": "native is controlled via checked + onCheckedChange" }
+      ],
+      "webImport": "import { Checkbox } from '@folio-ds/react';",
+      "nativeImport": "import { Checkbox } from '@folio-ds/react-native';",
+      "webExample": "<Checkbox label=\"Email me release notes\" defaultChecked />",
+      "nativeExample": "<Checkbox label=\"Email me release notes\" checked={ok} onCheckedChange={setOk} />"
+    },
+    {
+      "name": "Radio",
+      "platforms": ["web", "native"],
+      "summary": "Single-select radio option.",
+      "props": [
+        { "name": "label", "type": "ReactNode", "required": true },
+        { "name": "name", "type": "string", "platforms": ["web"] },
+        { "name": "selected / onSelect", "type": "boolean / () => void", "platforms": ["native"] }
+      ],
+      "webImport": "import { Radio } from '@folio-ds/react';",
+      "nativeImport": "import { Radio } from '@folio-ds/react-native';",
+      "webExample": "<Radio name=\"plan\" label=\"Team\" defaultChecked />",
+      "nativeExample": "<Radio label=\"Team\" selected={plan === 'team'} onSelect={() => setPlan('team')} />"
+    },
+    {
+      "name": "Avatar",
+      "platforms": ["web", "native"],
+      "summary": "User avatar with image or initials fallback.",
+      "props": [
+        { "name": "name", "type": "string", "required": true },
+        { "name": "src", "type": "string" },
+        { "name": "size", "type": "'sm' | 'md' | 'lg'", "default": "'md'" }
+      ],
+      "webImport": "import { Avatar } from '@folio-ds/react';",
+      "nativeImport": "import { Avatar } from '@folio-ds/react-native';",
+      "webExample": "<Avatar name=\"Wajid Ali\" size=\"md\" />",
+      "nativeExample": "<Avatar name=\"Wajid Ali\" size=\"md\" />"
+    },
+    {
+      "name": "Spinner",
+      "platforms": ["web", "native"],
+      "summary": "Loading indicator.",
+      "props": [
+        { "name": "size", "type": "'sm' | 'md' | 'lg'", "default": "'md'" },
+        { "name": "label", "type": "string", "default": "'Loading'" }
+      ],
+      "webImport": "import { Spinner } from '@folio-ds/react';",
+      "nativeImport": "import { Spinner } from '@folio-ds/react-native';",
+      "webExample": "<Spinner size=\"md\" label=\"Loading\" />",
+      "nativeExample": "<Spinner size=\"md\" label=\"Loading\" />"
+    },
+    {
+      "name": "Skeleton",
+      "platforms": ["web", "native"],
+      "summary": "Placeholder shimmer while content loads.",
+      "props": [
+        { "name": "width", "type": "number | string", "default": "'100%'" },
+        { "name": "height", "type": "number | string", "default": "16" },
+        { "name": "circle", "type": "boolean", "default": "false" }
+      ],
+      "webImport": "import { Skeleton } from '@folio-ds/react';",
+      "nativeImport": "import { Skeleton } from '@folio-ds/react-native';",
+      "webExample": "<Skeleton height={16} width=\"80%\" />",
+      "nativeExample": "<Skeleton height={16} width=\"80%\" />"
+    },
+    {
+      "name": "Alert",
+      "platforms": ["web", "native"],
+      "summary": "Inline status message.",
+      "props": [
+        { "name": "tone", "type": "'info' | 'success' | 'warning' | 'danger'", "default": "'info'" },
+        { "name": "title", "type": "ReactNode" },
+        { "name": "children", "type": "ReactNode", "required": true }
+      ],
+      "webImport": "import { Alert } from '@folio-ds/react';",
+      "nativeImport": "import { Alert } from '@folio-ds/react-native';",
+      "webExample": "<Alert tone=\"success\" title=\"Published\">v0.1.0 is on main.</Alert>",
+      "nativeExample": "<Alert tone=\"success\" title=\"Published\">v0.1.0 is on main.</Alert>"
+    },
+    {
+      "name": "ProgressBar",
+      "platforms": ["web", "native"],
+      "summary": "Determinate progress indicator.",
+      "props": [
+        { "name": "value", "type": "number", "required": true },
+        { "name": "max", "type": "number", "default": "100" },
+        { "name": "label", "type": "string", "default": "'Progress'" }
+      ],
+      "webImport": "import { ProgressBar } from '@folio-ds/react';",
+      "nativeImport": "import { ProgressBar } from '@folio-ds/react-native';",
+      "webExample": "<ProgressBar value={64} label=\"Upload progress\" />",
+      "nativeExample": "<ProgressBar value={64} label=\"Upload progress\" />"
+    },
+    {
+      "name": "Divider",
+      "platforms": ["web", "native"],
+      "summary": "Horizontal or vertical rule.",
+      "props": [
+        { "name": "orientation", "type": "'horizontal' | 'vertical'", "default": "'horizontal'" }
+      ],
+      "webImport": "import { Divider } from '@folio-ds/react';",
+      "nativeImport": "import { Divider } from '@folio-ds/react-native';",
+      "webExample": "<Divider />",
+      "nativeExample": "<Divider />"
+    },
+    {
+      "name": "ListItem",
+      "platforms": ["web", "native"],
+      "summary": "Row with title, subtitle, and optional leading/trailing slots.",
+      "props": [
+        { "name": "title", "type": "ReactNode", "required": true },
+        { "name": "subtitle", "type": "ReactNode" },
+        { "name": "leading", "type": "ReactNode" },
+        { "name": "trailing", "type": "ReactNode" },
+        { "name": "onPress", "type": "() => void" }
+      ],
+      "webImport": "import { ListItem, Avatar, Badge } from '@folio-ds/react';",
+      "nativeImport": "import { ListItem, Avatar, Badge } from '@folio-ds/react-native';",
+      "webExample": "<ListItem title=\"Wajid Ali\" subtitle=\"Engineer\" leading={<Avatar name=\"Wajid Ali\" size=\"sm\" />} trailing={<Badge tone=\"success\">Active</Badge>} interactive onPress={() => undefined} />",
+      "nativeExample": "<ListItem title=\"Wajid Ali\" subtitle=\"Engineer\" leading={<Avatar name=\"Wajid Ali\" size=\"sm\" />} trailing={<Badge tone=\"success\">Active</Badge>} onPress={() => undefined} />"
+    },
+    {
+      "name": "Tabs",
+      "platforms": ["web", "native"],
+      "summary": "Controlled tab list.",
+      "props": [
+        { "name": "items", "type": "Array<{ id: string; label: string; disabled?: boolean }>", "required": true },
+        { "name": "value", "type": "string", "required": true },
+        { "name": "onValueChange", "type": "(id: string) => void", "required": true }
+      ],
+      "webImport": "import { Tabs } from '@folio-ds/react';",
+      "nativeImport": "import { Tabs } from '@folio-ds/react-native';",
+      "webExample": "<Tabs value={tab} onValueChange={setTab} items={[{ id: 'overview', label: 'Overview' }, { id: 'api', label: 'API' }]} />",
+      "nativeExample": "<Tabs value={tab} onValueChange={setTab} items={[{ id: 'overview', label: 'Overview' }, { id: 'api', label: 'API' }]} />"
+    },
+    {
+      "name": "Modal",
+      "platforms": ["web", "native"],
+      "summary": "Dialog overlay with title, body, and actions.",
+      "props": [
+        { "name": "open", "type": "boolean", "required": true },
+        { "name": "title", "type": "ReactNode", "required": true },
+        { "name": "onClose", "type": "() => void", "required": true },
+        { "name": "primaryAction", "type": "{ label: string; onClick: () => void }" },
+        { "name": "secondaryAction", "type": "{ label: string; onClick: () => void }" },
+        { "name": "children", "type": "ReactNode", "required": true }
+      ],
+      "webImport": "import { Modal } from '@folio-ds/react';",
+      "nativeImport": "import { Modal } from '@folio-ds/react-native';",
+      "webExample": "<Modal open={open} title=\"Publish?\" onClose={() => setOpen(false)} primaryAction={{ label: 'Publish', onClick: () => setOpen(false) }}>Ready to tag v0.2.0.</Modal>",
+      "nativeExample": "<Modal open={open} title=\"Publish?\" onClose={() => setOpen(false)} primaryAction={{ label: 'Publish', onClick: () => setOpen(false) }}>Ready to tag v0.2.0.</Modal>"
+    },
+    {
+      "name": "Slider",
+      "platforms": ["web", "native"],
+      "summary": "Numeric range control. Native demo uses stepped +/- without extra native deps.",
+      "props": [
+        { "name": "label", "type": "ReactNode", "required": true },
+        { "name": "min", "type": "number", "default": "0" },
+        { "name": "max", "type": "number", "default": "100" },
+        { "name": "value / defaultValue", "type": "number" },
+        { "name": "onValueChange", "type": "(next: number) => void", "platforms": ["native"] }
+      ],
+      "webImport": "import { Slider } from '@folio-ds/react';",
+      "nativeImport": "import { Slider } from '@folio-ds/react-native';",
+      "webExample": "<Slider label=\"Volume\" defaultValue={40} min={0} max={100} />",
+      "nativeExample": "<Slider label=\"Volume\" value={volume} onValueChange={setVolume} min={0} max={100} />"
+    }
+  ]
+}

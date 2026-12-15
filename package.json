@@ -8,12 +8,13 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "npm run build -w @folio-ds/tokens && npm run build -w @folio-ds/react && npm run build -w @folio-ds/react-native",
-    "test": "npm run test -w @folio-ds/react --if-present",
+    "build": "npm run build -w @folio-ds/tokens && npm run build -w @folio-ds/react && npm run build -w @folio-ds/react-native && npm run build -w @folio-ds/mcp-server",
+    "test": "npm run test -w @folio-ds/react --if-present && npm run test -w @folio-ds/mcp-server --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
     "storybook": "npm run storybook -w @folio-ds/docs",
-    "build-storybook": "npm run build-storybook -w @folio-ds/docs"
+    "build-storybook": "npm run build-storybook -w @folio-ds/docs",
+    "mcp": "npm run build -w @folio-ds/mcp-server && node packages/mcp-server/dist/index.js"
   },
   "engines": {
     "node": ">=20"

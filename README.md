@@ -12,6 +12,7 @@ Built as original portfolio work to demonstrate design-system architecture (toke
 | [`@folio-ds/react`](./packages/react) | Web primitives (21): Button, IconButton, TextField, TextArea, SearchField, Badge, Chip, Card, Switch, Checkbox, Radio, Avatar, Spinner, Skeleton, Alert, ProgressBar, Divider, ListItem, Tabs, Modal, Slider |
 | [`@folio-ds/react-native`](./packages/react-native) | Mobile parity for the same 21 primitives |
 | [`@folio-ds/docs`](./apps/docs) | Storybook documentation |
+| [`@folio-ds/mcp-server`](./packages/mcp-server) | MCP server for AI agents (list/API/usage/tokens) |
 
 ## Architecture ideas (high level)
 
@@ -75,12 +76,26 @@ export function Example() {
 | `npm run storybook` | Local docs |
 | `npm run build-storybook` | Static Storybook output |
 
+## AI / MCP
+
+Folio DS ships an MCP server so agents can discover components and generate usage snippets.
+
+See **[docs/mcp.md](./docs/mcp.md)** for Cursor setup.
+
+```bash
+npm run build -w @folio-ds/mcp-server
+# then point Cursor MCP at packages/mcp-server/dist/index.js
+```
+
+Tools: `list_components`, `get_component_api`, `generate_usage`, `search_tokens`.
+
 ## Roadmap
 
 - Theme switching (light / dark)
-- denser form controls (Checkbox, Radio, Select)
+- Select / denser form patterns
 - RN example Expo app
 - Chromatic / visual regression
+- Optional LLM-backed `generate_usage` variants
 - Publish packages to npm under `@folio-ds/*`
 
 ## License

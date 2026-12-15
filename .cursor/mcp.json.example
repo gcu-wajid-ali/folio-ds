@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "folio-ds": {
+      "command": "node",
+      "args": [
+        "/Users/wajidali/Projects/folio-ds/packages/mcp-server/dist/index.js"
+      ]
+    }
+  }
+}
