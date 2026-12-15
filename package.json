@@ -2,7 +2,7 @@
   "name": "folio-ds",
   "private": true,
   "version": "0.1.0",
-  "description": "Cross-platform design system — shared tokens, React web, and React Native",
+  "description": "Cross-platform design system — shared tokens, React web, React Native, and an MCP server",
   "workspaces": [
     "packages/*",
     "apps/*"

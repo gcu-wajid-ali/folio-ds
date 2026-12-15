@@ -1,6 +1,6 @@
 # Folio DS
 
-Cross-platform design system starter: **shared tokens**, **React (web)**, and **React Native**.
+Cross-platform design system starter: **shared tokens**, **React (web)**, **React Native**, and an **MCP server** for AI agents.
 
 Built as original portfolio work to demonstrate design-system architecture (tokens → platform packages → Storybook → tests → CI). It is **not affiliated with any employer** and contains **no proprietary code**.
 
