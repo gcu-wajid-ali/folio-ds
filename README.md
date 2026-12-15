@@ -9,8 +9,8 @@ Built as original portfolio work to demonstrate design-system architecture (toke
 | Package | Description |
 | --- | --- |
 | [`@folio-ds/tokens`](./packages/tokens) | Color, space, type, radius, elevation, motion + CSS variable export |
-| [`@folio-ds/react`](./packages/react) | Web components: Button, TextField, Badge, Card, Switch |
-| [`@folio-ds/react-native`](./packages/react-native) | Mobile parity: Button, TextField, Badge, Card |
+| [`@folio-ds/react`](./packages/react) | Web: Button, TextField, TextArea, Badge, Card, Switch, Checkbox, Radio, Avatar, Spinner, Alert, ProgressBar, Divider |
+| [`@folio-ds/react-native`](./packages/react-native) | Mobile parity for the same 13 primitives |
 | [`@folio-ds/docs`](./apps/docs) | Storybook documentation |
 
 ## Architecture ideas (high level)
