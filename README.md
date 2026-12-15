@@ -37,6 +37,10 @@ npm run storybook
 
 Storybook: [http://localhost:6006](http://localhost:6006)
 
+### Storybook preview
+
+![Folio DS Storybook — components sidebar and Card With Action story](./docs/images/storybook-components.png)
+
 ### MCP server (for Cursor / Agent Bench)
 
 ```bash
