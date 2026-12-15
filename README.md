@@ -73,9 +73,10 @@ npm install
 npm run build
 npm test
 
-# optional LLM mode
-ollama pull llama3.2
+# LLM mode — start Ollama server first (not Docker; docker compose in RAG-Chatbot is for ChromaDB only)
 ollama serve
+# other terminal:
+ollama pull llama3.2
 export AGENT_PLANNER=llm
 
 # terminal 1
