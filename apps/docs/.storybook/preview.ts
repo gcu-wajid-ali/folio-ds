@@ -1,4 +1,4 @@
-import type { Preview } from '@storybook/react';
+import type { Decorator, Preview } from '@storybook/react';
 import { cssVariablesAsString } from '@folio-ds/tokens';
 import '../../../packages/react/src/styles.css';
 
@@ -18,15 +18,46 @@ if (typeof document !== 'undefined') {
     style.textContent = `${cssVariablesAsString('folio')}
 body {
   font-family: var(--folio-fontFamily-sans);
-  color: var(--folio-color-ink-900);
-  background: var(--folio-color-ink-50);
+  color: var(--folio-semantic-fg);
+  background: var(--folio-semantic-bg);
 }
 `;
     document.head.appendChild(style);
   }
 }
 
+const withFolioTheme: Decorator = (Story, context) => {
+  const theme = context.globals.theme ?? 'light';
+  if (typeof document !== 'undefined') {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.setAttribute('data-folio-theme', 'dark');
+    } else {
+      root.removeAttribute('data-folio-theme');
+    }
+  }
+  return Story();
+};
+
 const preview: Preview = {
+  globalTypes: {
+    theme: {
+      name: 'Theme',
+      description: 'Folio light / dark semantic theme',
+      toolbar: {
+        icon: 'mirror',
+        items: [
+          { value: 'light', title: 'Light', icon: 'sun' },
+          { value: 'dark', title: 'Dark', icon: 'moon' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: {
+    theme: 'light',
+  },
+  decorators: [withFolioTheme],
   parameters: {
     controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
     layout: 'centered',

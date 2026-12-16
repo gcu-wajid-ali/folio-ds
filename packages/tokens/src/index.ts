@@ -109,6 +109,42 @@ export const motion = {
   easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
 } as const;
 
+/** Semantic colours for surfaces and feedback (light theme defaults). */
+export const semantic = {
+  bg: color.ink[50],
+  bgElevated: color.white,
+  fg: color.ink[900],
+  fgMuted: color.ink[500],
+  border: color.ink[200],
+  accent: color.seafoam[500],
+  accentHover: color.seafoam[600],
+  danger: color.coral[600],
+  dangerBg: color.coral[100],
+  success: color.seafoam[700],
+  successBg: color.seafoam[100],
+  warning: color.amber[600],
+  warningBg: color.amber[100],
+  focusRing: color.seafoam[100],
+} as const;
+
+/** Semantic colours when `data-folio-theme="dark"` is set. */
+export const semanticDark = {
+  bg: color.ink[950],
+  bgElevated: color.ink[800],
+  fg: color.ink[50],
+  fgMuted: color.ink[400],
+  border: color.ink[700],
+  accent: color.seafoam[400],
+  accentHover: color.seafoam[300],
+  danger: color.coral[400],
+  dangerBg: color.ink[900],
+  success: color.seafoam[300],
+  successBg: color.seafoam[700],
+  warning: color.amber[500],
+  warningBg: color.ink[800],
+  focusRing: color.seafoam[700],
+} as const;
+
 export const theme = {
   color,
   space,
@@ -119,6 +155,7 @@ export const theme = {
   lineHeight,
   elevation,
   motion,
+  semantic,
 } as const;
 
 export type FolioTheme = typeof theme;
@@ -141,10 +178,22 @@ export function toCssVariables(prefix = 'folio'): Record<string, string> {
   return vars;
 }
 
+function semanticToCssBlock(
+  semanticMap: Record<string, string>,
+  prefix: string,
+  selector: string,
+): string {
+  const lines = Object.entries(semanticMap)
+    .map(([key, value]) => `  --${prefix}-semantic-${key}: ${value};`)
+    .join('\n');
+  return `${selector} {\n${lines}\n}\n`;
+}
+
 export function cssVariablesAsString(prefix = 'folio'): string {
   const vars = toCssVariables(prefix);
   const body = Object.entries(vars)
     .map(([k, v]) => `  ${k}: ${v};`)
     .join('\n');
-  return `:root {\n${body}\n}\n`;
+  const dark = semanticToCssBlock(semanticDark, prefix, `[data-folio-theme="dark"]`);
+  return `:root {\n${body}\n}\n${dark}`;
 }

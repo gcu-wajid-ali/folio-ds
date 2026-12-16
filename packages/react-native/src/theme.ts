@@ -1,4 +1,6 @@
-import { color } from '@folio-ds/tokens';
+import { color, semantic, semanticDark } from '@folio-ds/tokens';
+
+export { semantic, semanticDark };
 
 /** Numeric spacing scale for React Native (mirrors token space keys). */
 export const space = {
@@ -26,6 +28,8 @@ export const radius = {
 
 export const rnTheme = {
   color,
+  semantic,
+  semanticDark,
   space,
   radius,
 } as const;

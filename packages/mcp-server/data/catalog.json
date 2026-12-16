@@ -302,6 +302,48 @@
       "nativeImport": "import { Slider } from '@folio-ds/react-native';",
       "webExample": "<Slider label=\"Volume\" defaultValue={40} min={0} max={100} />",
       "nativeExample": "<Slider label=\"Volume\" value={volume} onValueChange={setVolume} min={0} max={100} />"
+    },
+    {
+      "name": "Select",
+      "platforms": ["web", "native"],
+      "summary": "Labeled native select with hint and error support.",
+      "props": [
+        { "name": "label", "type": "ReactNode", "required": true },
+        { "name": "hint", "type": "ReactNode" },
+        { "name": "error", "type": "ReactNode" },
+        { "name": "options", "type": "Array<{ value: string; label: ReactNode }>", "required": true }
+      ],
+      "webImport": "import { Select } from '@folio-ds/react';",
+      "nativeImport": "import { Select } from '@folio-ds/react-native';",
+      "webExample": "<Select label=\"Country\" options={[{ value: 'gb', label: 'United Kingdom' }]} defaultValue=\"gb\" />",
+      "nativeExample": "<Select label=\"Country\" options={[{ value: 'gb', label: 'United Kingdom' }]} value={country} onValueChange={setCountry} />"
+    },
+    {
+      "name": "Toast",
+      "platforms": ["web", "native"],
+      "summary": "Ephemeral feedback via ToastProvider and useToast; auto-dismisses after about four seconds.",
+      "props": [
+        { "name": "message", "type": "ReactNode", "required": true },
+        { "name": "tone", "type": "'info' | 'success' | 'warning' | 'danger'", "default": "'info'" },
+        { "name": "duration", "type": "number", "notes": "Milliseconds before dismiss" }
+      ],
+      "webImport": "import { ToastProvider, useToast } from '@folio-ds/react';",
+      "nativeImport": "import { ToastProvider, useToast } from '@folio-ds/react-native';",
+      "webExample": "toast({ message: 'Saved.', tone: 'success' });",
+      "nativeExample": "toast({ message: 'Saved.', tone: 'success' });"
+    },
+    {
+      "name": "Tooltip",
+      "platforms": ["web", "native"],
+      "summary": "Web: hover/focus tooltip. Native: caption under the trigger for touch.",
+      "props": [
+        { "name": "content", "type": "ReactNode", "required": true },
+        { "name": "children", "type": "ReactElement", "required": true, "platforms": ["web"] }
+      ],
+      "webImport": "import { Tooltip, IconButton } from '@folio-ds/react';",
+      "nativeImport": "import { Tooltip, IconButton } from '@folio-ds/react-native';",
+      "webExample": "<Tooltip content=\"Edit\"><IconButton label=\"Edit\">✎</IconButton></Tooltip>",
+      "nativeExample": "<Tooltip content=\"Edit\"><IconButton label=\"Edit\"><Text>✎</Text></IconButton></Tooltip>"
     }
   ]
 }

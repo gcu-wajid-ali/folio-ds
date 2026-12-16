@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { color, space, radius } from '@folio-ds/tokens';
+import { color, semantic, space, radius } from '@folio-ds/tokens';
 
 function Swatch({ name, value }: { name: string; value: string }) {
   return (
@@ -37,6 +37,33 @@ function Foundations() {
             <Swatch key={k} name={`seafoam.${k}`} value={v} />
           ))}
         </div>
+      </section>
+      <section>
+        <h3>Coral</h3>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+          {Object.entries(color.coral).map(([k, v]) => (
+            <Swatch key={k} name={`coral.${k}`} value={v} />
+          ))}
+        </div>
+      </section>
+      <section>
+        <h3>Amber</h3>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+          {Object.entries(color.amber).map(([k, v]) => (
+            <Swatch key={k} name={`amber.${k}`} value={v} />
+          ))}
+        </div>
+      </section>
+      <section>
+        <h3>Semantic (light)</h3>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+          {Object.entries(semantic).map(([k, v]) => (
+            <Swatch key={k} name={`semantic.${k}`} value={v} />
+          ))}
+        </div>
+        <p style={{ fontSize: 13, color: 'var(--folio-semantic-fgMuted)', marginBottom: 0 }}>
+          Toggle the toolbar theme to dark to preview <code>semanticDark</code> via CSS variables.
+        </p>
       </section>
       <section>
         <h3>Space / radius</h3>

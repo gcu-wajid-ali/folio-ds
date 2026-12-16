@@ -155,8 +155,8 @@ export function Example() {
 
 ## Roadmap
 
-- Theme switching (light / dark)
-- Select / denser form patterns
+- [x] Theme switching (light / dark)
+- [x] Select / denser form patterns
 - RN example Expo app
 - Chromatic / visual regression
 - Optional LLM-backed `generate_usage` variants

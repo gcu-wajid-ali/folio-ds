@@ -61,4 +61,13 @@ export type { RNModalProps } from './Modal';
 export { Slider } from './Slider';
 export type { RNSliderProps } from './Slider';
 
-export { rnTheme, space, radius } from './theme';
+export { Select } from './Select';
+export type { RNSelectProps, RNSelectOption } from './Select';
+
+export { ToastProvider, useToast } from './Toast';
+export type { RNToastProviderProps, RNToastOptions, RNToastTone } from './Toast';
+
+export { Tooltip } from './Tooltip';
+export type { RNTooltipProps } from './Tooltip';
+
+export { rnTheme, semantic, semanticDark, space, radius } from './theme';
