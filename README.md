@@ -37,9 +37,17 @@ npm run storybook
 
 Storybook: [http://localhost:6006](http://localhost:6006)
 
+Published Storybook (GitHub Pages): [https://gcu-wajid-ali.github.io/folio-ds/](https://gcu-wajid-ali.github.io/folio-ds/)
+
 ### Storybook preview
 
 ![Folio DS Storybook — components sidebar and Card With Action story](./docs/images/storybook-components.png)
+
+### Dark theme
+
+Use the Storybook toolbar **Theme → Dark** to preview `data-folio-theme="dark"` semantic tokens (surfaces, text, feedback). The canvas background switches with the theme.
+
+![Folio DS Storybook — dark theme Card demo](./docs/images/storybook-dark-demo.png)
 
 ### MCP server (for Cursor / Agent Bench)
 

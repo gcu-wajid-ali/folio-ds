@@ -30,12 +30,24 @@ const withFolioTheme: Decorator = (Story, context) => {
   const theme = context.globals.theme ?? 'light';
   if (typeof document !== 'undefined') {
     const root = document.documentElement;
+    let force = document.getElementById('folio-theme-force') as HTMLStyleElement | null;
+    if (!force) {
+      force = document.createElement('style');
+      force.id = 'folio-theme-force';
+      document.head.appendChild(force);
+    }
+
     if (theme === 'dark') {
       root.setAttribute('data-folio-theme', 'dark');
+      // Override Storybook backgrounds addon so dark theme is visible in the canvas.
+      force.textContent =
+        'html, body { background: #121A2B !important; color: #F5F7FA !important; }';
     } else {
       root.removeAttribute('data-folio-theme');
+      force.textContent = '';
     }
   }
+
   return Story();
 };
 
