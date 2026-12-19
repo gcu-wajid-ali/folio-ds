@@ -49,6 +49,12 @@ Use the Storybook toolbar **Theme → Dark** to preview `data-folio-theme="dark"
 
 ![Folio DS Storybook — dark theme Card demo](./docs/images/storybook-dark-demo.png)
 
+### Accordion and EmptyState
+
+![Folio DS Storybook — Accordion First Open](./docs/images/storybook-accordion.png)
+
+![Folio DS Storybook — EmptyState with action](./docs/images/storybook-emptystate.png)
+
 ### MCP server (for Cursor / Agent Bench)
 
 ```bash
