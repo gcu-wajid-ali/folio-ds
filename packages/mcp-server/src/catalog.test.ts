@@ -10,7 +10,7 @@ import {
 
 test('catalog loads with expected components', () => {
   const catalog = loadCatalog();
-  assert.ok(catalog.components.length >= 20);
+  assert.ok(catalog.components.length >= 26);
   assert.equal(findComponent(catalog, 'Button')?.name, 'Button');
 });
 

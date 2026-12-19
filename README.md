@@ -18,8 +18,8 @@ Local clone path (this machine): `/Users/wajidali/Projects/folio-ds`
 | Package | Description |
 | --- | --- |
 | [`@folio-ds/tokens`](./packages/tokens) | Color, space, type, radius, elevation, motion + CSS variable export |
-| [`@folio-ds/react`](./packages/react) | Web primitives (21): Button, IconButton, TextField, TextArea, SearchField, Badge, Chip, Card, Switch, Checkbox, Radio, Avatar, Spinner, Skeleton, Alert, ProgressBar, Divider, ListItem, Tabs, Modal, Slider |
-| [`@folio-ds/react-native`](./packages/react-native) | Mobile parity for the same 21 primitives |
+| [`@folio-ds/react`](./packages/react) | Web primitives (26): Button, IconButton, TextField, TextArea, SearchField, Badge, Chip, Card, Switch, Checkbox, Radio, Avatar, Spinner, Skeleton, Alert, ProgressBar, Divider, ListItem, Tabs, Modal, Slider, Select, Toast, Tooltip, Accordion, EmptyState |
+| [`@folio-ds/react-native`](./packages/react-native) | Mobile parity for the same 26 primitives |
 | [`@folio-ds/docs`](./apps/docs) | Storybook documentation |
 | [`@folio-ds/mcp-server`](./packages/mcp-server) | MCP server for AI agents (list/API/usage/tokens) |
 

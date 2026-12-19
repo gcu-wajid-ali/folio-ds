@@ -344,6 +344,35 @@
       "nativeImport": "import { Tooltip, IconButton } from '@folio-ds/react-native';",
       "webExample": "<Tooltip content=\"Edit\"><IconButton label=\"Edit\">✎</IconButton></Tooltip>",
       "nativeExample": "<Tooltip content=\"Edit\"><IconButton label=\"Edit\"><Text>✎</Text></IconButton></Tooltip>"
+    },
+    {
+      "name": "Accordion",
+      "platforms": ["web", "native"],
+      "summary": "Collapsible sections with single or multiple open panels.",
+      "props": [
+        { "name": "items", "type": "AccordionItem[]", "required": true },
+        { "name": "defaultOpenIds", "type": "string[]" },
+        { "name": "allowMultiple", "type": "boolean", "default": "false" }
+      ],
+      "webImport": "import { Accordion } from '@folio-ds/react';",
+      "nativeImport": "import { Accordion } from '@folio-ds/react-native';",
+      "webExample": "<Accordion items={[{ id: 'tokens', title: 'Tokens', content: 'Shared scales.' }]} />",
+      "nativeExample": "<Accordion items={[{ id: 'tokens', title: 'Tokens', content: 'Shared scales.' }]} />"
+    },
+    {
+      "name": "EmptyState",
+      "platforms": ["web", "native"],
+      "summary": "Placeholder for empty lists or search results, with optional action.",
+      "props": [
+        { "name": "title", "type": "ReactNode", "required": true },
+        { "name": "description", "type": "ReactNode" },
+        { "name": "icon", "type": "ReactNode" },
+        { "name": "action", "type": "ReactNode" }
+      ],
+      "webImport": "import { EmptyState, Button } from '@folio-ds/react';",
+      "nativeImport": "import { EmptyState, Button } from '@folio-ds/react-native';",
+      "webExample": "<EmptyState title=\"No matches\" description=\"Try another search.\" action={<Button>Clear filters</Button>} />",
+      "nativeExample": "<EmptyState title=\"No matches\" description=\"Try another search.\" action={<Button>Clear filters</Button>} />"
     }
   ]
 }
